@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="card">
+      
+      <h1 class="title">Welcome</h1>
+      <p class="subtitle">
+        Sign in to continue your experience
+      </p>
+
+      <button id="google-btn" class="google-btn">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+        <span>Continue with Google</span>
+      </button>
+
+      <p class="terms">
+        By continuing, you agree to our Terms & Privacy Policy
+      </p>
+
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('google-btn').addEventListener('click', function() {
+      const button = this;
+      const span = button.querySelector('span');
+      const img = button.querySelector('img');
+      
+      // Disable button
+      button.disabled = true;
+      
+      // Change text and add loader
+      span.textContent = 'Signing in...';
+      img.style.display = 'none';
+      
+      // Add spinner
+      const spinner = document.createElement('div');
+      spinner.className = 'spinner';
+      button.appendChild(spinner);
+      
+      // Redirect after a short delay to show the loader
+      setTimeout(() => {
+        window.location.href = '/auth/google';
+      }, 500);
+    });
+  </script>
+
+</body>
+</html>
